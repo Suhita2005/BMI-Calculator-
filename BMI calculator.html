@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI CALCULATOR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head> 
+<body>
+    <div class="calculator-container">
+        <header class="header">
+            <h1>BMI CALCULATOR</h1>
+            <p>BMI (Body Mass Index) is the ratio of your weight to your height. It is used to categorize individuals into different weight categories such as underweight, normal weight, overweight, and obesity.</p>
+        </header>
+
+        <section class="gender-selection">
+            <div class="selection-title">Select gender (optional)</div>
+
+            <label class="gender-card male">
+                <input type="radio" id="male" name="gender" value="male" checked>
+                <span class="gender-text">Male</span>
+            </label>
+
+            <label class="gender-card female">
+                <input type="radio" id="female" name="gender" value="female">
+                <span class="gender-text">Female</span>
+            </label>
+        </section>
+
+        <form id="bmiForm">
+            <label for="weight">Weight (kg):</label>
+            <div class="input-with-buttons weight-with-buttons">
+                <input type="number" id="weight" min="1" step="0.1" required>
+                <div class="btn-group-vertical" aria-hidden="true">
+                    <button type="button" class="tri-btn tri-up" onclick="increaseWeight()" aria-label="Increase weight"></button>
+                    <button type="button" class="tri-btn tri-down" onclick="decreaseWeight()" aria-label="Decrease weight"></button>
+                </div>
+            </div>
+
+            <label for="heightCm">Height:</label>
+            <select id="unit">
+                <option value="cm">Centimeters (cm)</option>
+                <option value="ftin">Feet & Inches (ft/in)</option>
+            </select>
+
+            <!-- Centimeters input -->
+            <input type="number" id="heightCm" placeholder="Height (cm)" min="1" step="0.1" required>
+
+            <!-- Feet & Inches inputs (hidden by default) - buttons placed beside each input -->
+            <div id="heightFtIn" style="display:none;">
+                <div class="row">
+                    <div class="input-with-buttons">
+                        <label for="feet" class="visually-hidden">Feet</label>
+                        <input type="number" id="feet" placeholder="Feet" min="0" step="1" aria-label="Feet">
+                        <div class="btn-group">
+                            <button type="button" class="btn-increase" onclick="increaseFeet()" aria-label="Increase feet">+</button>
+                            <button type="button" class="btn-decrease" onclick="decreaseFeet()" aria-label="Decrease feet">−</button>
+                        </div>
+                    </div>
+
+                    <div class="input-with-buttons">
+                        <label for="inches" class="visually-hidden">Inches</label>
+                        <input type="number" id="inches" placeholder="Inches" min="0" max="11" step="1" aria-label="Inches">
+                        <div class="btn-group">
+                            <button type="button" class="btn-increase" onclick="increaseInches()" aria-label="Increase inches">+</button>
+                            <button type="button" class="btn-decrease" onclick="decreaseInches()" aria-label="Decrease inches">−</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+
+        <div id="result" aria-live="polite"></div>
+    </div>
+</body>
+</html>
